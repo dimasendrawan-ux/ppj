@@ -989,6 +989,161 @@
             font-size: 12px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
+    /* ================= PENYESUAIAN RESPONSIF HP (MOBILE) ================= */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        @media (max-width: 768px) {
+            /* 1. Ticker Pengumuman & Jam WIT */
+            .ticker-bar {
+                padding: 8px 12px;
+                gap: 8px;
+                justify-content: space-between;
+            }
+            .ticker-content {
+                order: 3;
+                flex-basis: 100%;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                padding-top: 5px;
+            }
+            .ticker-bar marquee {
+                font-size: 13px;
+            }
+            .ticker-clock {
+                font-size: 10px;
+                padding: 3px 8px;
+            }
+
+            /* 2. Header Kampus & Menu Navigasi 2x2 */
+            .official-header {
+                padding: 14px 15px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .brand-logo {
+                gap: 10px;
+            }
+            .brand-logo img {
+                height: 44px;
+            }
+            .brand-text h2 {
+                font-size: 14px;
+            }
+            .brand-text p {
+                font-size: 10px;
+            }
+            .tab-buttons {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                border-radius: 14px;
+                width: 100%;
+            }
+            .tab-btn {
+                justify-content: center;
+                padding: 9px 10px;
+                font-size: 11px;
+                border-radius: 10px;
+                text-align: center;
+            }
+
+            /* 3. Kontainer Utama & Hero Banner */
+            .main-content {
+                padding: 15px 12px;
+            }
+            .hero-slider-container {
+                height: auto;
+                min-height: 220px;
+                margin-bottom: 18px;
+            }
+            .hero-overlay {
+                position: relative;
+                padding: 20px 15px;
+            }
+            .hero-overlay h1 {
+                font-size: 18px;
+                line-height: 1.35;
+            }
+            .hero-overlay p {
+                font-size: 12px;
+            }
+
+            /* 4. Grid Kiosk Absensi & Kartu Statistik */
+            .kiosk-top-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .sensor-card, .today-visit-card {
+                padding: 18px 15px;
+            }
+            .nim-input-group {
+                flex-direction: column;
+            }
+            .nim-input-group input,
+            .nim-input-group button,
+            input, select {
+                font-size: 16px; /* Mencegah auto-zoom pada iPhone */
+                min-height: 42px;
+            }
+            .visit-main-counter,
+            .mini-breakdown-grid {
+                max-width: 100%;
+            }
+            .today-visit-mascot-bg {
+                opacity: 0.3; /* Agar angka tetap jelas terbaca di layar kecil */
+            }
+
+            /* 5. Kartu Tabel, Filter & Panel Admin */
+            .card {
+                padding: 15px 12px;
+            }
+            .card-title {
+                font-size: 14px;
+            }
+            .filter-box,
+            .btn-group-period {
+                width: 100%;
+            }
+            .btn-period {
+                flex: 1;
+                text-align: center;
+            }
+            .admin-subnav {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .admin-sub-btn {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            /* 6. Tata Tertib & Tombol Helpdesk Melayang */
+            .rules-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .helpdesk-floating-container {
+                bottom: 15px;
+                right: 15px;
+            }
+            .helpdesk-main-btn {
+                width: 55px;
+                height: 55px;
+            }
+            .helpdesk-menu-popover {
+                width: calc(100vw - 30px);
+                max-width: 320px;
+                right: 0;
+                bottom: 68px;
+            }
+
+            /* 7. Sembunyikan Kontrol USB Serial Khusus PC saat dibuka di HP */
+            .desktop-only-serial {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1074,7 +1229,7 @@
                         </div>
                         <div id="kioskAlert" class="alert-box"></div>
                         <!-- TAMBAHAN KONTROL USB SERIAL ESP32 -->
-                        <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <div class="desktop-only-serial" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
                             <button type="button" class="btn btn-primary" id="btnConnectSerial" onclick="hubungkanSerialESP32()" style="font-size: 11px; padding: 6px 12px;">
                                 <i class="fa-brands fa-usb"></i> Hubungkan Sensor USB
                             </button>
